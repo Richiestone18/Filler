@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conquián - Reglas Oficiales Mexicanas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #FFD700;
+  --gold-dark: #C8860A;
+  --gold-light: #FFF0A0;
+  --wood-dark: #4A2800;
+  --wood-mid: #7B4A1A;
+  --wood-light: #C07830;
+  --felt-center: #C0392B;
+  --felt-dark: #7B1A10;
+  --felt-edge: #5A0E0E;
+  --sky-top: #1A3A7A;
+  --sky-bot: #0A1A3A;
+  --green-table: #1C6B3A;
+}
+
+body {
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  background: linear-gradient(160deg, #1A3A7A 0%, #0A2050 40%, #0A1030 100%);
+  color: #eee;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 10% 90%, rgba(255,140,0,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 85%, rgba(255,100,0,0.06) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, rgba(100,150,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#pantalla-inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+#pantalla-inicio .logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+#pantalla-inicio .logo {
+  font-family: 'Lilita One', cursive;
+  font-size: 3.8em;
+  background: linear-gradient(180deg, #FFE066 0%, #FFD700 40%, #C8860A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(200,134,10,0.6));
+  letter-spacing: 2px;
+}
+
+#pantalla-inicio .logo-badge {
+  background: linear-gradient(90deg, #C0392B, #8B0000);
+  color: #FFD700;
+  font-size: 0.7em;
+  font-weight: 800;
+  padding: 3px 14px;
+  border-radius: 20px;
+  border: 2px solid #FFD700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+#pantalla-inicio .subtitle {
+  color: #AACCFF;
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.inicio-cards {
+  display: flex;
+  gap: -5px;
+  margin: 8px 0;
+}
+.inicio-card {
+  width: 48px;
+  height: 68px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #fffef5, #f0e8c8);
+  border: 2px solid #C8A060;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6em;
+  transform-origin: bottom center;
+  transition: transform 0.3s;
+}
+.inicio-card:nth-child(1) { transform: rotate(-12deg) translateX(8px); }
+.inicio-card:nth-child(2) { transform: rotate(-4deg) translateX(2px); z-index: 1; }
+.inicio-card:nth-child(3) { transform: rotate(4deg) translateX(-2px); z-index: 2; }
+.inicio-card:nth-child(4) { transform: rotate(12deg) translateX(-8px); z-index: 3; }
+
+.btn {
+  padding: 14px 40px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Nunito', sans-serif;
+  min-width: 200px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #FFE240 0%, #FFA500 50%, #E67C00 100%);
+  color: #4A2000;
+  box-shadow: 0 5px 0 #A04000, 0 8px 20px rgba(255,140,0,0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #A04000, 0 12px 25px rgba(255,140,0,0.5);
+}
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #A04000;
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #2A5A9A, #1A3A70);
+  color: #AAD4FF;
+  border: 2px solid #4A7ACC;
+  box-shadow: 0 4px 0 #0A1A40;
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0A1A40;
+}
+.btn-secondary:active { transform: translateY(2px); }
+
+#juego {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+#top-bar {
+  background: linear-gradient(90deg, #0A1428 0%, #162040 50%, #0A1428 100%);
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #2A3A5A;
+  position: relative;
+  z-index: 20;
+  min-height: 50px;
+}
+
+#top-bar .room-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.8em;
+  color: #7A9ACA;
+  font-weight: 700;
+}
+
+#top-bar .room-info span {
+  color: #FFD700;
+  font-weight: 800;
+}
+
+#top-bar .bote-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(200,100,0,0.1));
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.85em;
+  font-weight: 900;
+  color: #FFD700;
+}
+#top-bar .bote-center .bote-label {
+  font-size: 0.8em;
+  color: #AAAAAA;
+  font-weight: 700;
+}
+
+#top-bar .icons {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1em;
+  transition: all 0.2s;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+#game-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 30%, #C8392B 0%, #A0200F 60%, #7B1008 100%);
+  border-left: 10px solid var(--wood-mid);
+  border-right: 10px solid var(--wood-mid);
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,0.4),
+    inset 0 0 120px rgba(0,0,0,0.2),
+    -3px 0 0 var(--wood-dark),
+    3px 0 0 var(--wood-dark);
+}
+
+#game-area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#game-area::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: -2px; right: -2px; bottom: 8px;
+  border: 3px solid rgba(255,215,0,0.25);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow:
+    inset 0 0 30px rgba(150,0,0,0.3),
+    0 0 15px rgba(255,215,0,0.1);
+}
+
+.player-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 10;
+  position: absolute;
+}
+
+.player-slot .avatar-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.player-slot .avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2A4A7A, #1A2A5A);
+  border: 3px solid #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  position: absolute;
+  top: 2px; left: 2px;
+  transition: all 0.3s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+
+.player-slot .avatar-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.player-slot.active .avatar-ring::before {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px #4CAF50, 0 0 15px #4CAF50;
+  animation: spinRing 2s linear infinite;
+}
+
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.player-slot .avatar .turn-indicator {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: white;
+  font-size: 0.4em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  display: none;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(76,175,80,0.6);
+}
+
+.player-slot.active .avatar { border-color: #4CAF50; }
+.player-slot.active .avatar .turn-indicator { display: block; }
+
+.player-slot .player-name {
+  font-size: 0.68em;
+  font-weight: 800;
+  color: #FFE090;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+}
+.player-slot .player-coins {
+  font-size: 0.62em;
+  font-weight: 700;
+  color: #FFD700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+.player-slot .cartas-count {
+  font-size: 0.58em;
+  color: #AAAAAA;
+  background: rgba(0,0,0,0.3);
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+#player-cpu2 { top: 12px; right: 12px; }
+#player-cpu3 { top: 12px; left: 12px; }
+
+.combos-player {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 200px;
+  z-index: 10;
+}
+.combo-group {
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 4px;
+  padding: 2px;
+}
+#combos-cpu2 { top: 12px; right: 82px; }
+#combos-cpu3 { top: 12px; left: 82px; }
+
+#mesa-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  width: 100%;
+  padding-top: 80px;
+  position: relative;
+  z-index: 5;
+}
+
+#mesa-logo {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Lilita One', cursive;
+  font-size: 1.6em;
+  color: rgba(255,255,255,0.06);
+  white-space: nowrap;
+  letter-spacing: 2px;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+#mesa-turno {
+  font-size: 0.72em;
+  font-weight: 800;
+  color: rgba(255,220,150,0.7);
+  letter-spacing: 1px;
+}
+
+#mazo-descarte {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+.mazo-area {
+  width: 68px;
+  height: 95px;
+  background: linear-gradient(135deg, #1A2A5A, #0A1530);
+  border: 2px solid #3A4A7A;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.mazo-area::after {
+  content: '🂠';
+  font-size: 2em;
+  opacity: 0.2;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+}
+.mazo-area:hover {
+  border-color: #FFD700;
+  box-shadow: 0 0 18px rgba(255,215,0,0.35), 3px 4px 10px rgba(0,0,0,0.5);
+  transform: translateY(-3px);
+}
+.mazo-area .count {
+  font-size: 1.6em;
+  font-weight: 900;
+  color: #FFD700;
+  z-index: 1;
+}
+.mazo-area .label {
+  font-size: 0.52em;
+  color: #7A9ACA;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1px;
+  z-index: 1;
+}
+
+.descarte-area {
+  width: 68px;
+  height: 95px;
+  border: 2px dashed rgba(255,215,0,0.3);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.25s;
+  background: rgba(0,0,0,0.2);
+}
+.descarte-area.active {
+  border: none;
+  background: transparent;
+}
+.descarte-area .empty-label {
+  font-size: 0.52em;
+  color: rgba(255,215,0,0.4);
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#player-human {
+  position: absolute;
+  bottom: 105px;
+  left: 10px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+#player-human .avatar-ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+#player-human .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2A5A8A, #1A2A5A);
+  border: 3px solid #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4em;
+  position: absolute;
+  top: 2px; left: 2px;
+  transition: all 0.3s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+#player-human .avatar-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: all 0.3s;
+}
+#player-human.active .avatar-ring::before {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px #4CAF50, 0 0 15px #4CAF50;
+  animation: spinRing 2s linear infinite;
+}
+#player-human.active .avatar { border-color: #4CAF50; }
+
+#human-info {
+  position: absolute;
+  bottom: 55px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  z-index: 50;
+  text-align: left;
+  font-size: 0.6em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+#human-info .player-name { color: #FFE090; font-weight: 900; font-size: 1.15em; }
+#human-info .player-coins { font-size: 0.9em; font-weight: 700; color: #FFD700; }
+#human-info .cartas-count { font-size: 0.88em; color: #AAA; background: rgba(0,0,0,0.3); padding: 1px 5px; border-radius: 6px; }
+
+#combos-human {
+  position: absolute;
+  bottom: 148px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  max-width: 420px;
+  z-index: 10;
+}
+
+#mano-jugador {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-end;
+  max-width: 470px;
+  z-index: 20;
+}
+#mano-jugador .carta { width: 50px; height: 70px; }
+#mano-jugador #mano-jugador .carta .center-palo { width: 30px; height: 30px; }
+#mano-jugador .carta .center-palo svg { width: 30px; height: 30px; }
+#mano-jugador .carta:hover { transform: translateY(-10px); }
+#mano-jugador .carta.seleccionada { transform: translateY(-12px); }
+
+#action-buttons {
+  position: absolute;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 60;
+}
+
+.action-btn {
+  padding: 9px 16px;
+  font-size: 0.82em;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 900;
+  font-family: 'Nunito', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.action-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-robar-mazo {
+  background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%);
+  color: #fff;
+  box-shadow: 0 4px 0 #1B5E20, 0 6px 14px rgba(76,175,80,0.4);
+}
+.btn-robar-mazo:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1B5E20, 0 10px 20px rgba(76,175,80,0.5);
+}
+.btn-robar-mazo:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #1B5E20; }
+
+.btn-robar-descarte {
+  background: linear-gradient(180deg, #FF9800 0%, #E65100 100%);
+  color: #fff;
+  box-shadow: 0 4px 0 #BF360C, 0 6px 14px rgba(255,152,0,0.4);
+}
+.btn-robar-descarte:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #BF360C, 0 10px 20px rgba(255,152,0,0.5);
+}
+.btn-robar-descarte:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #BF360C; }
+
+.btn-pasar {
+  background: linear-gradient(180deg, #F44336 0%, #B71C1C 100%);
+  color: #fff;
+  box-shadow: 0 4px 0 #7F0000, 0 6px 14px rgba(244,67,54,0.4);
+}
+.btn-pasar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #7F0000, 0 10px 20px rgba(244,67,54,0.5);
+}
+.btn-pasar:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #7F0000; }
+
+.carta {
+  width: 66px;
+  height: 93px;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #FFFEF5 0%, #FFF8E0 60%, #F5EEC0 100%);
+  border: 2px solid #C8A860;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+  user-select: none;
+  box-shadow:
+    2px 3px 8px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -1px 0 rgba(0,0,0,0.05);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.carta:hover { transform: translateY(-9px); z-index: 10; }
+.carta.seleccionada {
+  border-color: #FFD700;
+  box-shadow:
+    0 0 18px rgba(255,215,0,0.8),
+    0 0 6px rgba(255,215,0,0.5),
+    2px 3px 8px rgba(0,0,0,0.4);
+  transform: translateY(-11px);
+  background: linear-gradient(150deg, #FFFFF0 0%, #FFFAE0 60%, #FFF0C0 100%);
+}
+
+.carta::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(180,140,50,0.3);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.carta .corner {
+  position: absolute;
+  font-size: 0.72em;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+}
+.carta .corner-tl { top: 5px; left: 6px; }
+.carta .corner-br { bottom: 5px; right: 6px; transform: rotate(180deg); }
+.carta .corner .num { font-size: 1.15em; display: block; font-weight: 900; line-height: 1; }
+.carta .corner .palo-small { display: flex; width: 13px; height: 13px; margin-top: 1px; }
+.carta .corner .palo-small svg { width: 13px; height: 13px; display: block; }
+
+.carta.oros .corner { color: #7A5800; }
+.carta.oros .center-palo { color: #C89A00; }
+.carta.oros { background: linear-gradient(150deg, #FFFEF5 0%, #FFF8DC 60%, #FFF0C0 100%); border-color: #C8A020; }
+
+.carta.copas .corner { color: #8B0000; }
+.carta.copas .center-palo { color: #C00000; }
+
+.carta.espadas .corner { color: #1A1A1A; }
+.carta.espadas .center-palo { color: #333; }
+.carta.espadas { background: linear-gradient(150deg, #FAFAFA 0%, #F0F0F0 60%, #E8E8E8 100%); border-color: #A0A0A0; }
+
+.carta.bastos .corner { color: #005200; }
+.carta.bastos .center-palo { color: #007000; }
+
+.carta.back {
+  background: linear-gradient(145deg, #1A3A7A 0%, #0A1A40 100%);
+  border-color: #4A6AAA;
+}
+.carta.back::before { border-color: rgba(100,140,220,0.25); }
+.carta.back .corner,
+.carta.back .center-palo { display: none; }
+.carta.back::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  background:
+    repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(80,120,200,0.12) 4px, rgba(80,120,200,0.12) 8px),
+    repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(80,120,200,0.12) 4px, rgba(80,120,200,0.12) 8px);
+  border-radius: 4px;
+}
+
+.carta.small { width: 43px; height: 61px; border-radius: 5px; }
+.carta.small .corner { font-size: 0.5em; }
+.carta.small .corner .palo-small { width: 10px; height: 10px; }
+.carta.small .corner .palo-small svg { width: 10px; height: 10px; }
+.carta.small .corner-tl { top: 3px; left: 3px; }
+.carta.small .corner-br { bottom: 3px; right: 3px; }
+.carta.small .center-palo { width: 26px; height: 26px; }
+.carta.small .center-palo svg { width: 26px; height: 26px; }
+
+#message-bar {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 22px;
+  border-radius: 24px;
+  font-size: 0.88em;
+  font-weight: 800;
+  z-index: 100;
+  text-align: center;
+  max-width: 80%;
+  backdrop-filter: blur(10px);
+  animation: msgSlide 0.3s ease;
+}
+@keyframes msgSlide {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+#message-bar.info { background: rgba(30,60,120,0.9); border: 1px solid #4A90D9; color: #88CCFF; }
+#message-bar.success { background: rgba(20,80,30,0.9); border: 1px solid #4CAF50; color: #88FF88; }
+#message-bar.warning { background: rgba(100,60,0,0.9); border: 1px solid #FF9800; color: #FFCC44; }
+#message-bar.error { background: rgba(100,20,20,0.9); border: 1px solid #F44336; color: #FF8888; }
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+  background: linear-gradient(160deg, #1A2A4A 0%, #0D1B2A 100%);
+  border: 2px solid rgba(255,215,0,0.5);
+  border-radius: 18px;
+  padding: 28px 24px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(255,215,0,0.08);
+  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-box h3 {
+  color: #FFD700;
+  font-size: 1.4em;
+  font-family: 'Lilita One', cursive;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+.modal-box p { margin-bottom: 8px; line-height: 1.5; font-size: 0.95em; color: #CCD; }
+.modal-box ul { text-align: left; margin: 6px 0; padding-left: 20px; color: #AAC; }
+.modal-box li { margin-bottom: 4px; font-size: 0.9em; }
+.modal-box .modal-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+
+#anim-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #1A3A7A 0%, #0A2050 40%, #0A1030 100%);
+  z-index: 300;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#anim-overlay.active { display: flex; }
+
+#anim-overlay .logo-big {
+  font-family: 'Lilita One', cursive;
+  font-size: 3.2em;
+  background: linear-gradient(180deg, #FFE066 0%, #FFD700 40%, #C8860A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 16px rgba(200,134,10,0.6));
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}
+
+#anim-overlay .anim-cards {
+  display: flex;
+  gap: 6px;
+  margin: 15px 0;
+}
+
+.anim-card {
+  width: 42px;
+  height: 58px;
+  background: linear-gradient(145deg, #1A3A7A, #0A1A40);
+  border: 2px solid #3A5AAA;
+  border-radius: 6px;
+  animation: cardShuffle 0.5s ease-in-out infinite alternate;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.5);
+}
+@keyframes cardShuffle {
+  0% { transform: translateY(0) rotate(-4deg); }
+  100% { transform: translateY(-18px) rotate(4deg); }
+}
+
+#anim-overlay .progress-bar {
+  width: 260px;
+  height: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 15px 0;
+  border: 1px solid rgba(255,215,0,0.2);
+}
+#anim-overlay .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FFD700, #FF8C00);
+  border-radius: 6px;
+  transition: width 0.08s;
+}
+#anim-overlay .anim-text {
+  color: #AAC;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+
+#cambio-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(6px);
+  z-index: 250;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+#cambio-overlay.active { display: flex; }
+#cambio-overlay h3 {
+  font-family: 'Lilita One', cursive;
+  color: #FFD700;
+  font-size: 1.7em;
+  letter-spacing: 1px;
+}
+#cambio-overlay .instructions {
+  color: #AAC;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+#cambio-cartas {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 560px;
+  align-items: flex-end;
+}
+
+.victory-star {
+  font-size: 4em;
+  animation: starPulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes starPulse {
+  0% { transform: scale(1) rotate(-5deg); filter: drop-shadow(0 0 10px rgba(255,215,0,0.5)); }
+  100% { transform: scale(1.15) rotate(5deg); filter: drop-shadow(0 0 28px rgba(255,215,0,0.9)); }
+}
+
+@media (max-width: 500px) {
+  .carta { width: 46px; height: 65px; }
+  .carta .center-palo { font-size: 1.5em; }
+  #mano-jugador .carta { width: 48px; height: 68px; }
+  .player-slot .avatar { width: 46px; height: 46px; font-size: 1.3em; }
+  .mazo-area, .descarte-area { width: 58px; height: 80px; }
+  #top-bar .bote-center { font-size: 0.75em; }
+}
+
+.carta .center-palo {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 2px;
+  position: relative;
+}
+.carta .center-palo svg { width: 36px; height: 36px; display: block; }
+
+.carta .center-palo.pip-1 svg { width: 40px; height: 40px; }
+.carta .center-palo.pip-few svg { width: 30px; height: 30px; }
+.carta .center-palo.pip-mid svg { width: 26px; height: 26px; }
+.carta .center-palo.pip-many svg { width: 22px; height: 22px; }
+
+.carta .center-palo.figura-wrap {
+  flex-direction: column;
+  gap: 2px;
+  height: auto;
+}
+.carta .center-palo.figura-wrap svg { width: 28px; height: 28px; }
+.figura-letra {
+  font-family: 'Lilita One', Georgia, serif;
+  font-size: 1.1em;
+  font-weight: 900;
+  line-height: 1;
+  color: currentColor;
+}
+
+.carta svg { overflow: visible; }
+.carta.oros .center-palo { color: #C89A00; }
+.carta.copas .center-palo { color: #C00000; }
+.carta.espadas .center-palo { color: #333; }
+.carta.bastos .center-palo { color: #007000; }
+
+.carta.oros .figura-letra { color: #7A5800; }
+.carta.copas .figura-letra { color: #8B0000; }
+.carta.espadas .figura-letra { color: #1A1A1A; }
+.carta.bastos .figura-letra { color: #005200; }
+
+.carta.group-tercia {
+  background: linear-gradient(150deg, #E8FFF0 0%, #C8F0D8 60%, #A8E0C0 100%) !important;
+  border-color: #2E8B57 !important;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.4), 0 0 0 2px rgba(46,139,87,0.4), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+.carta.group-tercia .corner,
+.carta.group-tercia .figura-letra { color: #1A5C35 !important; }
+.carta.group-tercia .center-palo { color: #2E8B57 !important; }
+.carta.group-tercia::before { border-color: rgba(46,139,87,0.4) !important; }
+
+.carta.group-corrida {
+  background: linear-gradient(150deg, #E8F0FF 0%, #C8D8F8 60%, #A8C0F0 100%) !important;
+  border-color: #1A4FA8 !important;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.4), 0 0 0 2px rgba(26,79,168,0.4), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+}
+.carta.group-corrida .corner,
+.carta.group-corrida .figura-letra { color: #0D2E6E !important; }
+.carta.group-corrida .center-palo { color: #1A4FA8 !important; }
+.carta.group-corrida::before { border-color: rgba(26,79,168,0.4) !important; }
+
+.carta.group-pos-tercia {
+  background: linear-gradient(150deg, #F5FFFA 0%, #E0F8EC 60%, #CBF0DC 100%) !important;
+  border-color: #5AAE78 !important;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.35), 0 0 0 1.5px rgba(90,174,120,0.35), inset 0 1px 0 rgba(255,255,255,0.7) !important;
+}
+.carta.group-pos-tercia .corner,
+.carta.group-pos-tercia .figura-letra { color: #2D7A4E !important; }
+.carta.group-pos-tercia .center-palo { color: #5AAE78 !important; }
+
+.carta.group-pos-corrida {
+  background: linear-gradient(150deg, #F5F8FF 0%, #E0EAFF 60%, #CBD8FA 100%) !important;
+  border-color: #6A8FCC !important;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.35), 0 0 0 1.5px rgba(106,143,204,0.35), inset 0 1px 0 rgba(255,255,255,0.7) !important;
+}
+.carta.group-pos-corrida .corner,
+.carta.group-pos-corrida .figura-letra { color: #3A5A9A !important; }
+.carta.group-pos-corrida .center-palo { color: #6A8FCC !important; }
+
+.hand-sep {
+  width: 6px;
+  height: 70px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  align-self: center;
+}
+
+.carta[data-group="tercia"]::after {
+  content: 'TERCIA';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.38em;
+  font-weight: 900;
+  color: #2E8B57;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.carta[data-group="corrida"]::after {
+  content: 'CORRIDA';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.38em;
+  font-weight: 900;
+  color: #1A4FA8;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+#mano-jugador .carta[data-group] { margin-bottom: 0; }
+
+#hand-legend {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 25;
+  pointer-events: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 400px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.6em;
+  font-weight: 800;
+  white-space: nowrap;
+  background: rgba(0,0,0,0.45);
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cambio-hint {
+  color: #FFD700;
+  font-size: 0.9em;
+  font-weight: 800;
+  margin-bottom: 12px;
+  text-align: center;
+  animation: pulseHint 1.5s ease-in-out infinite alternate;
+}
+@keyframes pulseHint {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+</style>
+
+</head>
+<body>
+
+<div id="pantalla-inicio">
+  <div class="logo-wrap">
+    <div class="logo">♠ CONQUIÁN ♠</div>
+    <div class="logo-badge">Baraja Española</div>
+  </div>
+  <div class="inicio-cards">
+    <div class="inicio-card">🪙</div>
+    <div class="inicio-card">⚔️</div>
+    <div class="inicio-card">🏆</div>
+    <div class="inicio-card">🪵</div>
+  </div>
+  <div class="subtitle">Clásico mexicano · Reglas Oficiales · 2-3 jugadores</div>
+  <button class="btn btn-primary" onclick="startGame(2)">⚔️ 2 Jugadores</button>
+  <button class="btn btn-primary" onclick="startGame(3)">👥 3 Jugadores</button>
+  <button class="btn btn-secondary" onclick="showRules()">📖 Reglas del juego</button>
+</div>
+
+<div id="anim-overlay">
+  <div class="logo-big">♠ CONQUIÁN ♠</div>
+  <div class="anim-cards" id="anim-cards"></div>
+  <div class="progress-bar" id="anim-progress-bar" style="display:none;">
+    <div class="progress-fill" id="anim-progress-fill" style="width:0%"></div>
+  </div>
+  <div class="anim-text" id="anim-text">Barajando cartas...</div>
+</div>
+
+<div id="cambio-overlay">
+  <h3>🔄 FASE DE CAMBIO</h3>
+  <div class="instructions">Elige la carta que quieres pasar al jugador de la derecha</div>
+  <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:center;">
+    <div class="legend-item"><div class="legend-dot" style="background:#2E8B57;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;"></div> Tercia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1A4FA8;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;"></div> Corrida</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#5AAE78;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;"></div> Posible tercia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6A8FCC;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;"></div> Posible corrida</div>
+  </div>
+  <div id="cambio-cartas"></div>
+</div>
+
+<div id="juego">
+  <div id="top-bar">
+    <div class="room-info">
+      <div>Mesa: <span>#1</span></div>
+      <div>Turno: <span id="turno-num">—</span></div>
+    </div>
+    <div class="bote-center">
+      🏆 <span class="bote-label">BOTE:</span> <span id="bote-val">40,000</span>
+    </div>
+    <div class="icons">
+      <div class="icon-btn" onclick="showRules()">⚙️</div>
+      <div class="icon-btn" onclick="location.reload()">✖️</div>
+    </div>
+  </div>
+
+  <div id="game-area">
+    <div id="mesa-logo">♠ CONQUIÁN ♠</div>
+    <div class="player-slot" id="player-cpu2">
+      <div class="avatar-ring"><div class="avatar">🤖<div class="turn-indicator">Pensando</div></div></div>
+      <div class="player-name">CPU 2</div>
+      <div class="player-coins">🪙 1000</div>
+      <div class="cartas-count">Cartas: <span id="cpu2-count">8</span> | Mesa: <span id="cpu2-mesa">0</span></div>
+    </div>
+    <div class="combos-player" id="combos-cpu2"></div>
+
+    <div class="player-slot" id="player-cpu3" style="display:none;">
+      <div class="avatar-ring"><div class="avatar">🤖<div class="turn-indicator">Pensando</div></div></div>
+      <div class="player-name">CPU 3</div>
+      <div class="player-coins">🪙 1000</div>
+      <div class="cartas-count">Cartas: <span id="cpu3-count">8</span> | Mesa: <span id="cpu3-mesa">0</span></div>
+    </div>
+    <div class="combos-player" id="combos-cpu3"></div>
+
+    <div id="mesa-centro">
+      <div id="mazo-descarte">
+        <div class="mazo-area" id="mazo-area" onclick="drawFromDeck()">
+          <div class="count" id="mazo-count">32</div>
+          <div class="label">Mazo</div>
+        </div>
+        <div class="descarte-area" id="descarte-area">
+          <div class="empty-label">Descarte</div>
+        </div>
+      </div>
+    </div>
+
+  <div id="player-human">
+    <div class="avatar-ring"><div class="avatar">😊</div></div>
+  </div>
+  <div id="human-info">
+    <div class="player-name">TÚ</div>
+    <div class="player-coins">🪙 1000</div>
+    <div class="cartas-count">Cartas: <span id="human-count">8</span> | Mesa: <span id="human-mesa">0</span></div>
+  </div>
+  <div id="turno-indicador">▲ Tu turno</div>
+  <div id="combos-human"></div>
+  <div id="hand-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2E8B57"></div> Tercia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1A4FA8"></div> Corrida</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#5AAE78"></div> Pos. tercia</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6A8FCC"></div> Pos. corrida</div>
+  </div>
+  <div id="mano-jugador"></div>
+
+  <div id="message-bar" class="info" style="display:none;"></div>
+
+  <div id="action-buttons">
+    <button class="action-btn btn-robar-mazo" id="btn-draw" onclick="drawFromDeck()" style="display:none;">Voltear Mazo</button>
+    <button class="action-btn btn-robar-descarte" id="btn-discard" onclick="drawFromDiscard()" style="display:none;">Tomar Descarte</button>
+    <button class="action-btn btn-pasar" id="btn-pass" onclick="passDiscard()" style="display:none;">Pasar Carta</button>
+    <button class="action-btn btn-pasar" id="btn-pay" onclick="confirmPay()" style="display:none;">Pagar Carta</button>
+    <button class="action-btn btn-pasar" id="btn-pass-discard" onclick="passCpuDiscard()" style="display:none;">Pasar Descarte CPU</button>
+  </div>
+
+  </div>
+
+  </div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-btns" id="modal-btns"></div>
+  </div>
+</div>
+
+<script>
+const PALOS = ['Oros','Copas','Espadas','Bastos'];
+const VALORES = [1,2,3,4,5,6,7,10,11,12];
+const VALORES_MAP = {1:0,2:1,3:2,4:3,5:4,6:5,7:6,10:7,11:8,12:9};
+const PALO_EMOJI = {oros:'🪙', copas:'🏆', espadas:'⚔️', bastos:'🪵'};
+const PALO_SVG = {
+  oros: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="9" fill="currentColor" opacity="0.18"/><circle cx="20" cy="20" r="3.5" fill="currentColor"/></svg>`,
+  copas: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><path d="M8 8 Q8 26 20 34 Q32 26 32 8 Z" fill="currentColor"/><rect x="17" y="34" width="6" height="8" rx="1" fill="currentColor"/><rect x="11" y="41" width="18" height="4" rx="2" fill="currentColor"/></svg>`,
+  espadas: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 54"><polygon points="20,2 23,38 20,35 17,38" fill="currentColor"/><rect x="6" y="36" width="28" height="4" rx="2" fill="currentColor"/><rect x="18" y="40" width="4" height="12" rx="2" fill="currentColor"/></svg>`,
+  bastos: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 54"><rect x="17.5" y="6" width="5" height="42" rx="2.5" fill="currentColor"/><circle cx="20" cy="14" r="8" fill="currentColor"/><circle cx="10" cy="32" r="7" fill="currentColor"/><circle cx="30" cy="32" r="7" fill="currentColor"/></svg>`,
+};
+const PALO_CSS = {Oros:'oros', Copas:'copas', Espadas:'espadas', Bastos:'bastos'};
+
+let state = {
+  players: 2,
+  turn: 0,
+  deck: [],
+  discard: [],
+  hands: {},
+  tables: {},
+  phase: 'init',
+  currentCard: null,
+  waitingFor: null,
+  winner: null,
+  selectedCard: null,
+  discardOfferedTo: null,
+  turnPhase: 'draw',
+  cpuCambioChoices: {}
+};
+
+function createDeck() {
+  let d = [];
+  for (let p of PALOS) for (let v of VALORES) d.push(v+'-'+p);
+  for (let i = d.length-1; i > 0; i--) {
+    let j = Math.floor(Math.random()*(i+1));
+    [d[i],d[j]] = [d[j],d[i]];
+  }
+  return d;
+}
+
+function validCombo(cards) {
+  if (cards.length < 3) return false;
+  let vals = cards.map(c=>parseInt(c.split('-')[0]));
+  let palos = cards.map(c=>c.split('-')[1]);
+  if (new Set(vals).size === 1 && new Set(palos).size === palos.length) return true;
+  if (new Set(palos).size === 1) {
+    let idx = vals.map(v=>VALORES_MAP[v]).sort((a,b)=>a-b);
+    let ok = true;
+    for (let i=0;i<idx.length-1;i++) if(idx[i+1]-idx[i]!==1){ok=false;break;}
+    if (ok) return true;
+  }
+  return false;
+}
+
+function findCombo(hand, required) {
+  if (hand.length < 3) return null;
+  let vg = {};
+  for (let c of hand) { let v=parseInt(c.split('-')[0]); if(!vg[v])vg[v]=[];vg[v].push(c); }
+  for (let v of Object.keys(vg).map(Number).sort((a,b)=>b-a)) {
+    if (vg[v].length >= 3) {
+      let ps = vg[v].map(c=>c.split('-')[1]);
+      if (new Set(ps).size === ps.length) {
+        let combo = vg[v].slice(0,4);
+        if (!required || combo.includes(required)) return combo;
+      }
+    }
+  }
+  let pg = {};
+  for (let c of hand) { let p=c.split('-')[1],v=parseInt(c.split('-')[0]); if(!pg[p])pg[p]=[];pg[p].push({v,c}); }
+  for (let p in pg) {
+    let arr = pg[p].sort((a,b)=>VALORES_MAP[a.v]-VALORES_MAP[b.v]);
+    let best=[], cur=[arr[0]];
+    for (let j=1;j<arr.length;j++) {
+      if (VALORES_MAP[arr[j].v]===VALORES_MAP[cur[cur.length-1].v]+1) cur.push(arr[j]);
+      else { if(cur.length>best.length)best=[...cur]; cur=[arr[j]]; }
+    }
+    if(cur.length>best.length)best=cur;
+    if(best.length>=3) {
+      let combo=best.map(x=>x.c);
+      if(!required||combo.includes(required)) return combo;
+    }
+  }
+  return null;
+}
+
+function checkWin(table, hand) {
+  return table.reduce((s,c)=>s+c.length,0) >= 9 && hand.length === 0;
+}
+
+function canAddToCombo(carta, table) {
+  let v=parseInt(carta.split('-')[0]), palo=carta.split('-')[1];
+  for (let i=0;i<table.length;i++) {
+    let combo=table[i];
+    let vals=combo.map(c=>parseInt(c.split('-')[0]));
+    let ps=combo.map(c=>c.split('-')[1]);
+    if(new Set(vals).size===1&&v===vals[0]&&!ps.includes(palo)&&combo.length<4)
+      return {idx:i,combo:[...combo,carta]};
+    if(new Set(ps).size===1&&palo===ps[0]) {
+      let idx=combo.map(c=>VALORES_MAP[parseInt(c.split('-')[0])]).sort((a,b)=>a-b);
+      let ni=VALORES_MAP[v];
+      if(ni===idx[0]-1||ni===idx[idx.length-1]+1)
+        return {idx:i,combo:[...combo,carta]};
+    }
+  }
+  return null;
+}
+
+function getCombs(arr, r) {
+  if(r===0)return[[]];
+  if(arr.length<r)return[];
+  let res=[];
+  for(let i=0;i<=arr.length-r;i++){
+    let rest=getCombs(arr.slice(i+1),r-1);
+    for(let c of rest) res.push([arr[i],...c]);
+  }
+  return res;
+}
+
+function findCut(carta, table, hand) {
+  let mesaCards=[]; for(let c of table)mesaCards.push(...c);
+  let total=mesaCards.length+1+hand.length;
+  if(total<9)return null;
+  let all=[...mesaCards,carta,...hand];
+  let combos=[];
+  for(let r=3;r<=Math.min(9,all.length);r++){
+    for(let c of getCombs(all,r)){
+      if(validCombo(c)){
+        let key=c.slice().sort().join('|');
+        if(!combos.find(x=>x.key===key)) combos.push({key,cartas:c});
+      }
+    }
+  }
+  let mesaSet=new Set(mesaCards);
+  let result=searchComboSet(combos,carta,mesaSet,0,new Set(),[]);
+  if(!result)return null;
+  let used=new Set(); for(let c of result)for(let x of c)used.add(x);
+  let newHand=all.filter(x=>!used.has(x));
+  let removed=mesaCards.filter(x=>used.has(x));
+  return {newCombos:result,newHand,removed};
+}
+
+function searchComboSet(combos,req,mesaSet,idx,used,actual){
+  let total=actual.reduce((s,c)=>s+c.length,0);
+  if(total===9){
+    let all=actual.flat();
+    if(!all.includes(req))return null;
+    if(!all.some(c=>mesaSet.has(c)))return null;
+    return actual.map(c=>[...c]);
+  }
+  if(total>9)return null;
+  for(let i=idx;i<combos.length;i++){
+    let combo=combos[i].cartas;
+    if(combo.some(c=>used.has(c)))continue;
+    if(total+combo.length>9)continue;
+    let nu=new Set(used); for(let c of combo)nu.add(c);
+    let r=searchComboSet(combos,req,mesaSet,i+1,nu,[...actual,combo]);
+    if(r)return r;
+  }
+  return null;
+}
+
+function leastUseful(hand) {
+  if(!hand||!hand.length)return 0;
+  let worst=0, worstScore=Infinity;
+  for(let i=0;i<hand.length;i++){
+    let v=parseInt(hand[i].split('-')[0]), p=hand[i].split('-')[1], score=0;
+    for(let j=0;j<hand.length;j++){
+      if(i===j)continue;
+      let ov=parseInt(hand[j].split('-')[0]), op=hand[j].split('-')[1];
+      if(ov===v)score+=2;
+      if(op===p&&Math.abs(VALORES_MAP[ov]-VALORES_MAP[v])<=2)score+=1;
+    }
+    if(score<worstScore){worstScore=score;worst=i;}
+  }
+  return worst;
+}
+
+function canUseDiscard(playerId, card) {
+  let hand = state.hands[playerId];
+  let table = state.tables[playerId];
+  return findCombo([...hand, card], card) ||
+         canAddToCombo(card, table) ||
+         findCut(card, table, hand);
+}
+
+function getNextPlayer(current) {
+  return current === state.players ? 1 : current + 1;
+}
+
+function makeCartaHTML(carta, clickable, small) {
+  let div = document.createElement('div');
+  if (carta === 'back') {
+    div.className = 'carta back' + (small ? ' small' : '');
+    return div;
+  }
+  let parts = carta.split('-');
+  let valor = parts[0], palo = parts[1];
+  let numVal = parseInt(valor);
+  let paloCss = PALO_CSS[palo];
+  div.className = 'carta ' + paloCss + (small ? ' small' : '');
+  let svg = PALO_SVG[paloCss] || '';
+  const FIGURAS = {10:'S', 11:'C', 12:'R'};
+  let centerContent;
+  if (small) {
+    centerContent = `<div class="center-palo">${svg}</div>`;
+  } else if (FIGURAS[numVal]) {
+    centerContent = `<div class="center-palo figura-wrap">${svg}<span class="figura-letra">${FIGURAS[numVal]}</span></div>`;
+  } else {
+    centerContent = buildPipsHTML(numVal, svg);
+  }
+  div.innerHTML = `
+    <div class="corner corner-tl"><span class="num">${valor}</span><span class="palo-small">${svg}</span></div>
+    ${centerContent}
+    <div class="corner corner-br"><span class="num">${valor}</span><span class="palo-small">${svg}</span></div>
+  `;
+  if (clickable) div.onclick = () => onCartaClick(carta, div);
+  return div;
+}
+
+function buildPipsHTML(n, svg) {
+  if (n === 1) {
+    return `<div class="center-palo pip-1">${svg}</div>`;
+  }
+  let size = n <= 3 ? 'pip-few' : n <= 5 ? 'pip-mid' : 'pip-many';
+  return `<div class="center-palo ${size}">${svg}</div>`;
+}
+
+function onCartaClick(carta, el) {
+  if (state.waitingFor === 'pay') {
+    document.querySelectorAll('#mano-jugador .carta').forEach(x=>x.classList.remove('seleccionada'));
+    el.classList.add('seleccionada');
+    state.selectedCard = carta;
+  }
+  if (state.waitingFor === 'cambio') {
+    doCambio(1, carta);
+  }
+}
+
+function showMessage(text, type) {
+  let bar = document.getElementById('message-bar');
+  bar.textContent = text;
+  bar.className = type || 'info';
+  bar.style.display = 'block';
+}
+
+function hideMessage() {
+  document.getElementById('message-bar').style.display = 'none';
+}
+
+function classifyHand(hand) {
+  if (!hand || !hand.length) return [];
+  let used = new Set();
+  let groups = [];
+
+  function getVal(c) { return parseInt(c.split('-')[0]); }
+  function getPalo(c) { return c.split('-')[1]; }
+
+  let byValue = {}, bySuit = {};
+  for (let c of hand) {
+    let v = getVal(c), p = getPalo(c);
+    if (!byValue[v]) byValue[v] = [];
+    byValue[v].push(c);
+    if (!bySuit[p]) bySuit[p] = [];
+    bySuit[p].push(c);
+  }
+
+  for (let v of Object.keys(byValue).map(Number).sort((a,b)=>a-b)) {
+    let cards = byValue[v].filter(c => !used.has(c));
+    if (cards.length >= 3) {
+      let suits = cards.map(c => getPalo(c));
+      if (new Set(suits).size === suits.length) {
+        let grp = cards.slice(0, 4);
+        grp.forEach(c => used.add(c));
+        groups.push({ type: 'tercia', cards: grp });
+      }
+    }
+  }
+
+  for (let p in bySuit) {
+    let arr = bySuit[p].filter(c => !used.has(c))
+      .sort((a,b) => VALORES_MAP[getVal(a)] - VALORES_MAP[getVal(b)]);
+    if (arr.length < 3) continue;
+    let run = [arr[0]];
+    for (let i = 1; i < arr.length; i++) {
+      if (VALORES_MAP[getVal(arr[i])] === VALORES_MAP[getVal(run[run.length-1])] + 1) {
+        run.push(arr[i]);
+      } else {
+        if (run.length >= 3) { run.forEach(c => used.add(c)); groups.push({ type: 'corrida', cards: [...run] }); }
+        run = [arr[i]];
+      }
+    }
+    if (run.length >= 3) { run.forEach(c => used.add(c)); groups.push({ type: 'corrida', cards: [...run] }); }
+  }
+
+  for (let v of Object.keys(byValue).map(Number).sort((a,b)=>a-b)) {
+    let cards = byValue[v].filter(c => !used.has(c));
+    if (cards.length >= 2) {
+      let suits = cards.map(c => getPalo(c));
+      if (new Set(suits).size === suits.length) {
+        let grp = cards.slice(0, 2);
+        grp.forEach(c => used.add(c));
+        groups.push({ type: 'pos-tercia', cards: grp });
+      }
+    }
+  }
+
+  for (let p in bySuit) {
+    let arr = bySuit[p].filter(c => !used.has(c))
+      .sort((a,b) => VALORES_MAP[parseInt(a.split('-')[0])] - VALORES_MAP[parseInt(b.split('-')[0])]);
+    for (let i = 0; i < arr.length - 1; i++) {
+      let a = arr[i], b = arr[i+1];
+      if (!used.has(a) && !used.has(b) &&
+          VALORES_MAP[parseInt(b.split('-')[0])] === VALORES_MAP[parseInt(a.split('-')[0])] + 1) {
+        used.add(a); used.add(b);
+        groups.push({ type: 'pos-corrida', cards: [a, b] });
+        i++;
+      }
+    }
+  }
+
+  let sueltas = hand.filter(c => !used.has(c));
+  const suitOrder = { Oros:0, Copas:1, Espadas:2, Bastos:3 };
+  sueltas.sort((a,b) => {
+    let pa = suitOrder[a.split('-')[1]] ?? 4, pb = suitOrder[b.split('-')[1]] ?? 4;
+    if (pa !== pb) return pa - pb;
+    return VALORES_MAP[parseInt(a.split('-')[0])] - VALORES_MAP[parseInt(b.split('-')[0])];
+  });
+  if (sueltas.length) groups.push({ type: 'suelta', cards: sueltas });
+
+  return groups;
+}
+
+function sortHandByCombos(hand) {
+  return classifyHand(hand).flatMap(g => g.cards);
+}
+
+function renderManoWithGroups(hand, containerId, clickable) {
+  let container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  let groups = classifyHand(hand);
+  const GROUP_COLORS = {
+    'tercia':     { bg: 'group-tercia',     label: null },
+    'corrida':    { bg: 'group-corrida',    label: null },
+    'pos-tercia': { bg: 'group-pos-tercia', label: null },
+    'pos-corrida':{ bg: 'group-pos-corrida',label: null },
+    'suelta':     { bg: '',                 label: null },
+  };
+  for (let g of groups) {
+    let style = GROUP_COLORS[g.type] || {};
+    if (g.type !== 'suelta' || groups.indexOf(g) > 0) {
+      let sep = document.createElement('div');
+      sep.className = 'hand-sep';
+      container.appendChild(sep);
+    }
+    for (let carta of g.cards) {
+      let div = makeCartaHTML(carta, clickable, false);
+      if (style.bg) div.classList.add(style.bg);
+      div.dataset.group = g.type;
+      container.appendChild(div);
+    }
+  }
+}
+
+function updateUI() {
+  document.getElementById('mazo-count').textContent = state.deck.length;
+  document.getElementById('mazo-area').style.opacity = state.deck.length > 0 ? '1' : '0.5';
+
+  let da = document.getElementById('descarte-area');
+  da.innerHTML = '';
+  if (state.discard.length > 0) {
+    let last = state.discard[state.discard.length - 1];
+    da.appendChild(makeCartaHTML(last, false, false));
+    da.classList.add('active');
+  } else {
+    da.innerHTML = '<div class="empty-label">Descarte</div>';
+    da.classList.remove('active');
+  }
+
+  document.getElementById('human-count').textContent = state.hands[1].length;
+  document.getElementById('human-mesa').textContent = state.tables[1].reduce((s,c)=>s+c.length,0);
+
+  document.getElementById('cpu2-count').textContent = state.hands[2].length;
+  document.getElementById('cpu2-mesa').textContent = state.tables[2].reduce((s,c)=>s+c.length,0);
+
+  if (state.players === 3) {
+    document.getElementById('cpu3-count').textContent = state.hands[3].length;
+    document.getElementById('cpu3-mesa').textContent = state.tables[3].reduce((s,c)=>s+c.length,0);
+  }
+
+  document.querySelectorAll('.player-slot').forEach(el => el.classList.remove('active'));
+  document.getElementById('player-human').classList.remove('active');
+  document.getElementById('player-cpu2').classList.remove('active');
+  document.getElementById('player-cpu3').classList.remove('active');
+  if (state.turn === 1) document.getElementById('player-human').classList.add('active');
+  else if (state.turn === 2) document.getElementById('player-cpu2').classList.add('active');
+  else if (state.turn === 3) document.getElementById('player-cpu3').classList.add('active');
+
+  renderManoWithGroups(state.hands[1], 'mano-jugador', true);
+
+  function renderCombosForPlayer(playerId, containerId, label, color) {
+    let container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    if (state.tables[playerId].length > 0) {
+      let labelDiv = document.createElement('div');
+      labelDiv.style.cssText = 'width:100%;text-align:center;color:' + color + ';font-size:0.7em;margin-bottom:3px;';
+      labelDiv.textContent = label;
+      container.appendChild(labelDiv);
+      for (let combo of state.tables[playerId]) {
+        let group = document.createElement('div');
+        group.className = 'combo-group';
+        for (let c of combo) group.appendChild(makeCartaHTML(c, false, true));
+        container.appendChild(group);
+      }
+    }
+  }
+
+  renderCombosForPlayer(1, 'combos-human', 'TUS COMBOS', '#ffd700');
+  renderCombosForPlayer(2, 'combos-cpu2', 'COMBOS CPU 2', '#ff6b6b');
+  if (state.players === 3) renderCombosForPlayer(3, 'combos-cpu3', 'COMBOS CPU 3', '#ff6b6b');
+
+  let turnoEl = document.getElementById('turno-num');
+  if (turnoEl) turnoEl.textContent = state.turn === 1 ? 'Tú' : 'CPU ' + state.turn;
+}
+
+function showModal(title, bodyHTML, btns) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  let btnsDiv = document.getElementById('modal-btns');
+  btnsDiv.innerHTML = '';
+  for (let b of btns) {
+    let btn = document.createElement('button');
+    btn.className = 'btn ' + (b.class || 'btn-primary');
+    btn.textContent = b.text;
+    btn.onclick = () => { closeModal(); if(b.action) b.action(); };
+    btnsDiv.appendChild(btn);
+  }
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+function startGame(players) {
+  state.players = players;
+  state.deck = createDeck();
+  state.discard = [];
+  state.hands = {};
+  state.tables = {};
+  state.winner = null;
+  state.phase = 'init';
+  state.discardOfferedTo = null;
+  state.cpuCambioChoices = {};
+
+  for (let p = 1; p <= players; p++) {
+    state.hands[p] = [];
+    for (let i = 0; i < 8; i++) state.hands[p].push(state.deck.pop());
+    state.tables[p] = [];
+  }
+
+  document.getElementById('pantalla-inicio').style.display = 'none';
+  document.getElementById('juego').style.display = 'flex';
+  if (players === 3) document.getElementById('player-cpu3').style.display = 'flex';
+
+  playDealAnimation();
+}
+
+function playDealAnimation() {
+  let overlay = document.getElementById('anim-overlay');
+  let cardsDiv = document.getElementById('anim-cards');
+  let progressBar = document.getElementById('anim-progress-bar');
+  let progressFill = document.getElementById('anim-progress-fill');
+  let text = document.getElementById('anim-text');
+
+  overlay.classList.add('active');
+  cardsDiv.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    let c = document.createElement('div');
+    c.className = 'anim-card';
+    c.style.animationDelay = (i * 0.1) + 's';
+    cardsDiv.appendChild(c);
+  }
+  progressBar.style.display = 'none';
+  text.textContent = 'Barajando 40 cartas...';
+
+  setTimeout(() => {
+    progressBar.style.display = 'block';
+    cardsDiv.innerHTML = '';
+    let total = 8 * state.players;
+    let current = 0;
+    let interval = setInterval(() => {
+      current++;
+      progressFill.style.width = (current/total*100) + '%';
+      let player = ((current-1) % state.players) + 1;
+      text.textContent = `Repartiendo carta ${current}/${total} → ${player===1?'Tú':'CPU '+player}`;
+      if (current >= total) {
+        clearInterval(interval);
+        text.textContent = '¡Cartas listas!';
+        setTimeout(() => {
+          overlay.classList.remove('active');
+          startCambioPhase();
+        }, 600);
+      }
+    }, 80);
+  }, 1800);
+}
+
+function startCambioPhase() {
+  state.phase = 'cambio';
+  state.waitingFor = 'cambio';
+  
+  // ✅ CORRECCIÓN #3: CPUs deciden ANTES que el humano (simultáneo)
+  state.cpuCambioChoices = {};
+  for (let p = 2; p <= state.players; p++) {
+    let hand = state.hands[p];
+    let li = leastUseful(hand);
+    state.cpuCambioChoices[p] = hand[li];
+  }
+  
+  let overlay = document.getElementById('cambio-overlay');
+  let cartasDiv = document.getElementById('cambio-cartas');
+  overlay.classList.add('active');
+  cartasDiv.innerHTML = '';
+
+  let groups = classifyHand(state.hands[1]);
+  const GROUP_COLORS = {
+    'tercia':'group-tercia','corrida':'group-corrida',
+    'pos-tercia':'group-pos-tercia','pos-corrida':'group-pos-corrida'
+  };
+  for (let g of groups) {
+    if (g.type !== 'suelta') {
+      let sep = document.createElement('div');
+      sep.className = 'hand-sep';
+      cartasDiv.appendChild(sep);
+    }
+    for (let carta of g.cards) {
+      let div = makeCartaHTML(carta, true, false);
+      if (GROUP_COLORS[g.type]) div.classList.add(GROUP_COLORS[g.type]);
+      cartasDiv.appendChild(div);
+    }
+  }
+  let label = document.createElement('div');
+  label.className = 'cambio-hint';
+  label.innerHTML = '<span class="hint-arrow">👆</span> Toca la carta que quieres pasar';
+  cartasDiv.parentElement.insertBefore(label, cartasDiv);
+}
+
+function doCambio(player, carta) {
+  let idx = state.hands[player].indexOf(carta);
+  if (idx !== -1) state.hands[player].splice(idx, 1);
+  let next = player === state.players ? 1 : player + 1;
+  state.hands[next].push(carta);
+
+  if (player === 1) {
+    // ✅ CORRECCIÓN #3: Aplicar cambios de CPUs que ya habían decidido
+    for (let p = 2; p <= state.players; p++) {
+      let cpuCard = state.cpuCambioChoices[p];
+      let cpuIdx = state.hands[p].indexOf(cpuCard);
+      if (cpuIdx !== -1) {
+        state.hands[p].splice(cpuIdx, 1);
+        let cpuNext = p === state.players ? 1 : p + 1;
+        state.hands[cpuNext].push(cpuCard);
+      }
+    }
+    
+    document.getElementById('cambio-overlay').classList.remove('active');
+    state.phase = 'playing';
+    state.turn = state.players;  // Empieza el jugador a la derecha del repartidor
+    state.turnPhase = 'draw';
+    state.isFirstTurn = true;  // Marcar que es el primer turno especial
+    state.firstTurnPasses = 0;  // Contador de jugadores que pasaron
+    showMessage('¡Comienza el juego!', 'info');
+    updateUI();
+    if (state.turn !== 1) setTimeout(() => cpuTurn(state.turn), 1200);
+    else startHumanTurn();
+  }
+}
+
+function startHumanTurn() {
+  state.turnPhase = 'draw';
+  state.waitingFor = null;
+  state.selectedCard = null;
+  hideAllActionButtons();
+  document.getElementById('player-human').classList.add('active');
+  updateUI();
+  
+  // ✅ CORRECCIÓN #1: Primero se ofrece el descarte
+  if (state.discard.length > 0) {
+    offerDiscardToHuman();
+  } else {
+    showMessage('Tu turno: Voltea carta del mazo', 'info');
+    document.getElementById('btn-draw').style.display = 'inline-block';
+    document.getElementById('btn-draw').disabled = state.deck.length === 0;
+  }
+}
+
+function offerDiscardToHuman() {
+  let lastDiscard = state.discard[state.discard.length - 1];
+  let canUse = canUseDiscard(1, lastDiscard);
+  
+  if (canUse) {
+    showMessage(`Descarte: ${lastDiscard} - ¿Tomar o pasar?`, 'info');
+    document.getElementById('btn-discard').style.display = 'inline-block';
+    document.getElementById('btn-discard').disabled = false;
+    document.getElementById('btn-pass').style.display = 'inline-block';
+    document.getElementById('btn-pass').disabled = false;
+  } else {
+    showMessage(`Descarte: ${lastDiscard} - No puedes usarla. Pasa al siguiente.`, 'warning');
+    document.getElementById('btn-pass').style.display = 'inline-block';
+    document.getElementById('btn-pass').disabled = false;
+  }
+}
+
+function hideAllActionButtons() {
+  document.getElementById('btn-draw').style.display = 'none';
+  document.getElementById('btn-discard').style.display = 'none';
+  document.getElementById('btn-pass').style.display = 'none';
+  document.getElementById('btn-pay').style.display = 'none';
+}
+
+function drawFromDeck() {
+  if (state.deck.length === 0 || state.turn !== 1 || state.turnPhase !== 'draw') return;
+  hideAllActionButtons();
+  let carta = state.deck.pop();
+  state.currentCard = carta;
+  showMessage(`Volteaste: ${carta}`, 'info');
+  processCard(1, carta, 'deck');
+}
+
+function drawFromDiscard() {
+  if (state.discard.length === 0 || state.turn !== 1 || state.turnPhase !== 'draw') return;
+  let lastDiscard = state.discard[state.discard.length - 1];
+  let usable = canUseDiscard(1, lastDiscard);
+  if (!usable) return;
+
+  hideAllActionButtons();
+  let carta = state.discard.pop();
+  state.currentCard = carta;
+  showMessage(`Tomaste del descarte: ${carta}`, 'info');
+  processCard(1, carta, 'discard');
+
+  // Si hay un callback de oferta de descarte de CPU, llamarlo después
+  if (state._discartCallback) {
+    setTimeout(() => {
+      if (state._discartCallback) {
+        state._discartCallback();
+        state._discartCallback = null;
+      }
+    }, 500);
+  }
+}
+
+// El humano toma la carta del mazo en el primer turno
+function drawFromDeck() {
+  if (state.deck.length === 0 || state.turn !== 1 || state.turnPhase !== 'draw') return;
+  hideAllActionButtons();
+  let carta = state.deck.pop();
+  state.currentCard = carta;
+  showMessage(`Volteaste: ${carta}`, 'info');
+  processCard(1, carta, 'deck');
+}
+
+function passDiscard() {
+  if (state.turn !== 1 || state.turnPhase !== 'draw') return;
+
+  showMessage('Pasaste la carta del descarte', 'info');
+  hideAllActionButtons();
+
+  if (state.isFirstTurn) {
+    // Primer turno especial: ofrecer al siguiente jugador
+    state.firstTurnPasses++;
+    let nextPlayer = getNextPlayerInFirstTurn();
+
+    if (nextPlayer === -1) {
+      // Todos pasaron - esto no debería pasar en primer turno con 2-3 jugadores
+      // pero por seguridad, voltear nueva carta
+      turnNewCardFirstTurn();
+    } else if (nextPlayer === 1) // El siguiente es el humano (repartidor)
+      startHumanTurnFirstTurn(candidateCard);
+    else
+      setTimeout(() => cpuTurnFirstTurn(nextPlayer), 800);
+  } else {
+    // Turno normal: voltear nueva carta del mazo
+    if (state.deck.length > 0) {
+      let newCard = state.deck.pop();
+      state.discard.push(newCard);
+      showMessage(`Se voltea nueva carta: ${newCard}`, 'info');
+      updateUI();
+
+      setTimeout(() => {
+        offerDiscardToHuman();
+      }, 1000);
+    } else {
+      checkDrawGame();
+    }
+  }
+}
+
+// Obtener el siguiente jugador en el primer turno especial
+function getNextPlayerInFirstTurn() {
+  // Orden del primer turno: jugador a la derecha del repartidor → siguiente → repartidor
+  // state.players = el que reparte, state.turn = primero en jugar (a la derecha)
+  let order = [];
+  let first = state.players; // A la derecha del repartidor
+  // Antihorario: first → first-1 → ... → 1 (repartidor)
+  for (let i = 0; i < state.players; i++) {
+    let p = first - i;
+    if (p < 1) p += state.players;
+    order.push(p);
+  }
+
+  if (state.firstTurnPasses >= order.length) {
+    return -1; // Todos pasaron
+  }
+
+  return order[state.firstTurnPasses];
+}
+
+function startHumanTurnFirstTurn() {
+  // En primer turno, el humano puede tomar la carta volteada o pasar
+  let lastDiscard = state.discard[state.discard.length - 1];
+  let canUse = canUseDiscard(1, lastDiscard);
+
+  if (canUse) {
+    showMessage(`Primer turno - Te toca: ¿Tomas ${lastDiscard} o pasas?`, 'info');
+    document.getElementById('btn-discard').style.display = 'inline-block';
+    document.getElementById('btn-pass').style.display = 'inline-block';
+    state.waitingFor = 'firstTurnHuman';
+  } else {
+    showMessage(`Primer turno - No puedes usar ${lastDiscard}`, 'info');
+    document.getElementById('btn-pass').style.display = 'inline-block';
+    state.waitingFor = 'firstTurnHuman';
+  }
+}
+
+function turnNewCardFirstTurn() {
+  state.isFirstTurn = false;
+  if (state.deck.length > 0) {
+    let newCard = state.deck.pop();
+    state.discard.push(newCard);
+    showMessage(`Se voltea nueva carta del mazo: ${newCard}`, 'info');
+    updateUI();
+    setTimeout(() => startHumanTurn(), 800);
+  } else {
+    checkDrawGame();
+  }
+}
+
+function cpuTurnFirstTurn(cpuId) {
+  let lastDiscard = state.discard[state.discard.length - 1];
+
+  // Verificar forcing primero
+  if (state.tables[cpuId].length > 0) {
+    let addResult = canAddToCombo(lastDiscard, state.tables[cpuId]);
+    if (addResult) {
+      // CPU está obligada a tomar la carta
+      let carta = state.discard.pop();
+      state.tables[cpuId][addResult.idx] = addResult.combo;
+      showMessage(`CPU ${cpuId} FORZADA a tomar ${carta}`, 'info');
+      if (checkWin(state.tables[cpuId], state.hands[cpuId])) {
+        state.winner = cpuId;
+        setTimeout(() => showVictory(), 500);
+        return;
+      }
+      setTimeout(() => cpuPay(cpuId), 800);
+      return;
+    }
+  }
+
+  let canUse = canUseDiscard(cpuId, lastDiscard);
+
+  if (canUse) {
+    let carta = state.discard.pop();
+    processCard(cpuId, carta, 'discarto');
+  } else {
+    // CPU pasa - ¿siguiente jugador o repartidor puede voltear?
+    state.firstTurnPasses++;
+    let nextPlayer = getNextPlayerInFirstTurn();
+
+    if (nextPlayer === 1) {
+      // Es el turno del repartidor (humano)
+      if (state.players === 2) {
+        // Con 2 jugadores, el repartidor puede voltear nueva carta o tomar la actual
+        state.isFirstTurn = false;
+        // Voltear nueva carta
+        if (state.deck.length > 0) {
+          let newCard = state.deck.pop();
+          state.discard.push(newCard);
+          showMessage(`Repartidor voltea: ${newCard}`, 'info');
+          updateUI();
+          setTimeout(() => startHumanTurn(), 800);
+        } else {
+          checkDrawGame();
+        }
+      } else {
+        startHumanTurnFirstTurn();
+      }
+    } else if (nextPlayer !== -1) {
+      setTimeout(() => cpuTurnFirstTurn(nextPlayer), 800);
+    } else {
+      // Todos pasaron - repartidor voltea nueva carta
+      turnNewCardFirstTurn();
+    }
+  }
+}
+
+function startHumanTurn() {
+  state.isFirstTurn = false;  // Ya no es primer turno
+  state.turnPhase = 'draw';
+  state.waitingFor = null;
+  state.selectedCard = null;
+  hideAllActionButtons();
+  document.getElementById('player-human').classList.add('active');
+  updateUI();
+
+  // Primero se ofrece el descarte
+  if (state.discard.length > 0) {
+    offerDiscardToHuman();
+  } else {
+    showMessage('Tu turno: Voltea carta del mazo', 'info');
+    document.getElementById('btn-draw').style.display = 'inline-block';
+    document.getElementById('btn-draw').disabled = state.deck.length === 0;
+  }
+}
+
+function checkDrawGame() {
+  // Verificar condición oficial de tablas
+  if (state.deck.length === 0) {
+    state.winner = 0;
+    showVictory();
+  }
+}
+
+// El humano pasa el descarte ofrecido por otra CPU
+function passCpuDiscard() {
+  hideAllActionButtons();
+  // Llamar al callback para que continúe la oferta al siguiente jugador
+  if (state._discartCallback) {
+    state._discartCallback();
+    state._discartCallback = null;
+  }
+}
+
+// Encuentra TODAS las jugadas posibles con esta carta y marca cuáles ganan.
+// Devuelve la mejor jugada: primero ganadora, luego recorte, combo, agregar.
+function findWinningPlay(player, carta) {
+  let hand  = state.hands[player];
+  let table = state.tables[player];
+  let mesaCount = table.reduce((s,c) => s + c.length, 0);
+  let plays = []; // { type, isWin, data }
+
+  // --- 1. Todas las posiciones donde se puede agregar a combo existente ---
+  // canAddToCombo devuelve solo la primera — necesitamos todas
+  let allAdds = canAddToComboAll(carta, table);
+  for (let add of allAdds) {
+    let newMesa = mesaCount - table[add.idx].length + add.combo.length;
+    let isWin   = newMesa >= 9 && hand.length === 0;
+    plays.push({ type:'add', isWin, add });
+  }
+
+  // --- 2. Recorte (reorganizar mesa + mano + carta) ---
+  let cut = findCut(carta, table, hand);
+  if (cut) {
+    let cutTotal = cut.newCombos.reduce((s,c) => s + c.length, 0);
+    let isWin    = cutTotal >= 9 && cut.newHand.length === 0;
+    plays.push({ type:'cut', isWin, cut });
+  }
+
+  // --- 3. Nuevo combo con cartas de la mano ---
+  let combo = findCombo([...hand, carta], carta);
+  if (combo) {
+    let handAfter = [...hand];
+    for (let c of combo) {
+      if (c !== carta) { let i = handAfter.indexOf(c); if (i !== -1) handAfter.splice(i, 1); }
+    }
+    let newMesa = mesaCount + combo.length;
+    let isWin   = newMesa >= 9 && handAfter.length === 0;
+    plays.push({ type:'combo', isWin, combo });
+  }
+
+  if (!plays.length) return null;
+
+  // Prioridad: jugada ganadora > recorte > combo > agregar
+  let winner = plays.find(p => p.isWin);
+  if (winner) return winner;
+  let cutPlay = plays.find(p => p.type === 'cut');
+  if (cutPlay) return cutPlay;
+  let comboPlay = plays.find(p => p.type === 'combo');
+  if (comboPlay) return comboPlay;
+  return plays[0]; // agregar a combo existente
+}
+
+// Versión de canAddToCombo que devuelve TODAS las posiciones posibles
+function canAddToComboAll(carta, table) {
+  let v = parseInt(carta.split('-')[0]), palo = carta.split('-')[1];
+  let results = [];
+  for (let i = 0; i < table.length; i++) {
+    let combo = table[i];
+    let vals  = combo.map(c => parseInt(c.split('-')[0]));
+    let ps    = combo.map(c => c.split('-')[1]);
+    // Tercia: mismo valor, palo diferente, máx 4 cartas
+    if (new Set(vals).size === 1 && v === vals[0] && !ps.includes(palo) && combo.length < 4) {
+      results.push({ idx:i, combo:[...combo, carta] });
+      continue;
+    }
+    // Corrida: mismo palo, consecutiva
+    if (new Set(ps).size === 1 && palo === ps[0]) {
+      let idxs = combo.map(c => VALORES_MAP[parseInt(c.split('-')[0])]).sort((a,b)=>a-b);
+      let ni   = VALORES_MAP[v];
+      if (ni === idxs[0] - 1 || ni === idxs[idxs.length-1] + 1) {
+        results.push({ idx:i, combo:[...combo, carta] });
+      }
+    }
+  }
+  return results;
+}
+
+function processCard(player, carta, source) {
+  hideAllActionButtons();
+
+  // ============================================================
+  // PRIORIDAD ABSOLUTA: detectar jugada ganadora ANTES de todo
+  // Esto evita el bug donde se mete la carta en una corrida
+  // cuando en realidad completaría una tercia ganadora.
+  // ============================================================
+  let winPlay = findWinningPlay(player, carta);
+
+  if (winPlay && winPlay.isWin) {
+    // --- VICTORIA DISPONIBLE ---
+    if (player === 1) {
+      // Aplicar la jugada ganadora automáticamente y mostrar victoria
+      applyWinningPlay(1, winPlay, carta);
+      return;
+    } else {
+      applyWinningPlayCPU(player, winPlay, carta);
+      return;
+    }
+  }
+
+  // ============================================================
+  // SIN WIN: verificar forzado a otros jugadores
+  // ============================================================
+  let targets = [];
+  for (let p = 1; p <= state.players; p++) {
+    if (state.tables[p].length > 0) {
+      let r = canAddToCombo(carta, state.tables[p]);
+      if (r) targets.push({playerId:p, idx:r.idx, combo:r.combo});
+    }
+  }
+
+  if (targets.length > 0) {
+    if (player === 1) {
+      showForcingModal(targets, carta, source);
+    } else {
+      let own = targets.find(t => t.playerId === player);
+      if (own) {
+        state.tables[player][own.idx] = own.combo;
+        showMessage(`CPU ${player} agregó ${carta} a su combo`, 'info');
+        setTimeout(() => cpuPay(player), 1000);
+      } else {
+        let humanTarget = targets.find(t => t.playerId === 1);
+        if (humanTarget) {
+          let humanMesaCount = state.tables[1].reduce((s,c)=>s+c.length,0);
+          if (humanMesaCount >= 5) {
+            state.tables[1][humanTarget.idx] = humanTarget.combo;
+            showMessage(`⚡ CPU ${player} te forzó a tomar ${carta}`, 'warning');
+            setTimeout(() => checkWinAfterMove(1), 800);
+          } else {
+            state.discard.push(carta);
+            setTimeout(() => nextTurn(), 800);
+          }
+        } else {
+          let otherTarget = targets.find(t => t.playerId !== player);
+          if (otherTarget) {
+            state.tables[otherTarget.playerId][otherTarget.idx] = otherTarget.combo;
+            showMessage(`CPU ${player} forzó a CPU ${otherTarget.playerId}`, 'info');
+            setTimeout(() => cpuPay(otherTarget.playerId), 800);
+          } else {
+            state.discard.push(carta);
+            setTimeout(() => nextTurn(), 800);
+          }
+        }
+      }
+    }
+    return;
+  }
+
+  // ============================================================
+  // Sin forzado: jugada normal (recorte → combo → sin combo)
+  // ============================================================
+  if (winPlay && winPlay.type === 'cut') {
+    let cut = winPlay.cut;
+    if (player === 1) {
+      showCutModal(cut, carta, source);
+    } else {
+      state.tables[player] = cut.newCombos;
+      state.hands[player] = cut.newHand;
+      showMessage(`CPU ${player} hizo un recorte`, 'info');
+      setTimeout(() => cpuPay(player), 1000);
+    }
+    return;
+  }
+
+  if (winPlay && winPlay.type === 'combo') {
+    let combo = winPlay.combo;
+    if (player === 1) {
+      showMessage(`Combo: ${combo.join(', ')} - Bajando...`, 'success');
+      setTimeout(() => {
+        for (let c of combo) { if(c!==carta){let i=state.hands[1].indexOf(c);if(i!==-1)state.hands[1].splice(i,1);} }
+        state.tables[1].push(combo);
+        updateUI();
+        checkWinAfterMove(1);
+      }, 500);
+    } else {
+      for (let c of combo) { if(c!==carta){let i=state.hands[player].indexOf(c);if(i!==-1)state.hands[player].splice(i,1);} }
+      state.tables[player].push(combo);
+      showMessage(`CPU ${player} bajó combo`, 'info');
+      if (checkWin(state.tables[player], state.hands[player])) {
+        state.winner = player; setTimeout(() => showVictory(), 500); return;
+      }
+      setTimeout(() => cpuPay(player), 1000);
+    }
+    return;
+  }
+
+  if (winPlay && winPlay.type === 'add') {
+    let add = winPlay.add;
+    if (player === 1) {
+      // Mostrar modal de forcing aunque no sea forzado — es la única jugada
+      showForcingModal([{playerId:1, idx:add.idx, combo:add.combo}], carta, source);
+    } else {
+      state.tables[player][add.idx] = add.combo;
+      showMessage(`CPU ${player} agregó ${carta} a su combo`, 'info');
+      setTimeout(() => cpuPay(player), 1000);
+    }
+    return;
+  }
+
+  // Sin ninguna jugada posible
+  if (player === 1) showMessage('No puedes hacer combo. Se descarta.', 'warning');
+  state.discard.push(carta);
+  updateUI();
+  setTimeout(() => nextTurn(), 800);
+}
+
+// Aplica la jugada ganadora para el humano y muestra victoria
+function applyWinningPlay(player, winPlay, carta) {
+  if (winPlay.type === 'add') {
+    let add = winPlay.add;
+    state.tables[player][add.idx] = add.combo;
+    showMessage('🏆 ¡Jugada ganadora!', 'success');
+    updateUI();
+    setTimeout(() => checkWinAfterMove(player), 400);
+  } else if (winPlay.type === 'cut') {
+    let cut = winPlay.cut;
+    showMessage('🏆 ¡RECORTE GANADOR!', 'success');
+    setTimeout(() => {
+      state.tables[player] = cut.newCombos;
+      state.hands[player]  = cut.newHand;
+      updateUI();
+      checkWinAfterMove(player);
+    }, 400);
+  } else if (winPlay.type === 'combo') {
+    let combo = winPlay.combo;
+    showMessage(`🏆 ¡Combo ganador! ${combo.join(', ')}`, 'success');
+    setTimeout(() => {
+      for (let c of combo) {
+        if (c !== carta) {
+          let i = state.hands[player].indexOf(c);
+          if (i !== -1) state.hands[player].splice(i, 1);
+        }
+      }
+      state.tables[player].push(combo);
+      updateUI();
+      checkWinAfterMove(player);
+    }, 400);
+  }
+}
+
+// Aplica la jugada ganadora para CPU
+function applyWinningPlayCPU(player, winPlay, carta) {
+  if (winPlay.type === 'add') {
+    state.tables[player][winPlay.add.idx] = winPlay.add.combo;
+  } else if (winPlay.type === 'cut') {
+    state.tables[player] = winPlay.cut.newCombos;
+    state.hands[player]  = winPlay.cut.newHand;
+  } else if (winPlay.type === 'combo') {
+    let combo = winPlay.combo;
+    for (let c of combo) {
+      if (c !== carta) {
+        let i = state.hands[player].indexOf(c);
+        if (i !== -1) state.hands[player].splice(i, 1);
+      }
+    }
+    state.tables[player].push(combo);
+  }
+  showMessage(`CPU ${player} ganó con jugada ganadora`, 'info');
+  state.winner = player;
+  setTimeout(() => showVictory(), 600);
+}
+
+function checkWinAfterMove(player) {
+  if (checkWin(state.tables[player], state.hands[player])) {
+    state.winner = player;
+    showVictory();
+    return;
+  }
+  
+  if (state.hands[player].length > 0) {
+    if (player === 1) {
+      state.waitingFor = 'pay';
+      state.selectedCard = null;
+      document.getElementById('btn-pay').style.display = 'inline-block';
+      document.getElementById('btn-pay').textContent = 'Pagar Carta';
+      showMessage('Selecciona una carta para pagar', 'warning');
+      updateUI();
+    } else {
+      setTimeout(() => cpuPay(player), 800);
+    }
+  } else {
+    setTimeout(() => nextTurn(), 500);
+  }
+}
+
+function confirmPay() {
+  if (state.waitingFor !== 'pay' || !state.selectedCard) {
+    showMessage('Selecciona una carta para pagar', 'error');
+    return;
+  }
+  let idx = state.hands[1].indexOf(state.selectedCard);
+  if (idx !== -1) {
+    let paid = state.hands[1].splice(idx, 1)[0];
+    state.discard.push(paid);
+  }
+  state.waitingFor = null;
+  state.selectedCard = null;
+  hideAllActionButtons();
+  updateUI();
+  setTimeout(() => othersTake(1, paid), 500);
+}
+
+function othersTake(origin, carta) {
+  for (let p = 2; p <= state.players; p++) {
+    let add = canAddToCombo(carta, state.tables[p]);
+    if (add) {
+      state.discard.pop();
+      state.tables[p][add.idx] = add.combo;
+      showMessage(`CPU ${p} tomó ${carta} del descarte`, 'info');
+      if (checkWin(state.tables[p], state.hands[p])) {
+        state.winner = p; setTimeout(() => showVictory(), 500); return;
+      }
+      let li = leastUseful(state.hands[p]);
+      let paid = state.hands[p].splice(li, 1)[0];
+      state.discard.push(paid);
+      carta = paid;
+      updateUI();
+    } else {
+      let combo = findCombo([...state.hands[p], carta], carta);
+      if (combo) {
+        state.discard.pop();
+        for (let c of combo) { if(c!==carta){let i=state.hands[p].indexOf(c);if(i!==-1)state.hands[p].splice(i,1);} }
+        state.tables[p].push(combo);
+        showMessage(`CPU ${p} tomó ${carta} y bajó combo`, 'info');
+        if (checkWin(state.tables[p], state.hands[p])) {
+          state.winner = p; setTimeout(() => showVictory(), 500); return;
+        }
+        let li = leastUseful(state.hands[p]);
+        let paid = state.hands[p].splice(li, 1)[0];
+        state.discard.push(paid);
+        carta = paid;
+        updateUI();
+      } else break;
+    }
+  }
+  setTimeout(() => nextTurn(), 800);
+}
+
+function nextTurn() {
+  if (state.winner) return;
+
+  if (state.deck.length === 0 && state.discard.length === 0) {
+    state.winner = 0; showVictory(); return;
+  }
+
+  document.getElementById('player-human').classList.remove('active');
+
+  if (state.isFirstTurn) {
+    // Después del primer turno, el siguiente es el jugador a la derecha del que jugó
+    // (que es el siguiente en orden antihorario)
+    state.isFirstTurn = false;
+  }
+
+  state.turn = state.turn === state.players ? 1 : state.turn + 1;
+  state.turnPhase = 'draw';
+  updateUI();
+
+  if (state.turn === 1) startHumanTurn();
+  else setTimeout(() => cpuTurn(state.turn), 1200);
+}
+
+function cpuTurn(cpuId) {
+  if (state.winner) return;
+  showMessage(`Turno de CPU ${cpuId}...`, 'info');
+  updateUI();
+
+  setTimeout(() => {
+    if (state.isFirstTurn) {
+      // Primer turno especial
+      cpuTurnFirstTurn(cpuId);
+      return;
+    }
+
+    // Turno normal
+    if (state.discard.length > 0) {
+      let last = state.discard[state.discard.length - 1];
+      let canUse = canUseDiscard(cpuId, last);
+
+      if (canUse) {
+        let carta = state.discard.pop();
+        processCard(cpuId, carta, 'discard');
+        return;
+      }
+    }
+
+    if (state.deck.length === 0) {
+      state.winner = 0; showVictory();
+      return;
+    }
+
+    let carta = state.deck.pop();
+    processCard(cpuId, carta, 'deck');
+  }, 800);
+}
+
+function cpuPay(cpuId) {
+  if (state.hands[cpuId].length > 0) {
+    let li = leastUseful(state.hands[cpuId]);
+    let paid = state.hands[cpuId].splice(li, 1)[0];
+    state.discard.push(paid);
+    updateUI();
+    // Ofrecer el descarte a TODOS los otros jugadores (bug fix #3)
+    offerDiscardToAll(cpuId, paid);
+  } else {
+    setTimeout(() => nextTurn(), 800);
+  }
+}
+
+// Jugador forzado a tomar carta - debe descartar y el turno continúa desde él
+function cpuPayForced(cpuId) {
+  if (state.hands[cpuId].length > 0) {
+    let li = leastUseful(state.hands[cpuId]);
+    let paid = state.hands[cpuId].splice(li, 1)[0];
+    state.discard.push(paid);
+    updateUI();
+    // Ofrecer el descarte a todos los otros jugadores
+    offerDiscardToAll(cpuId, paid);
+  } else {
+    // No tiene cartas para descartar (ganó), pero checkWin ya se verificó
+    setTimeout(() => nextTurn(), 800);
+  }
+}
+
+// Ofrecer el descarte a TODOS los otros jugadores en orden antihorario
+function offerDiscardToAll(originPlayer, carta) {
+  // Determinar el orden de los otros jugadores (antihorario desde originPlayer)
+  let others = [];
+  for (let p = 1; p <= state.players; p++) {
+    if (p !== originPlayer) others.push(p);
+  }
+  // Ordenar por turno antihorario (el siguiente en turno primero)
+  others.sort((a, b) => {
+    let distA = (a - originPlayer + state.players) % state.players;
+    let distB = (b - originPlayer + state.players) % state.players;
+    return distA - distB;
+  });
+
+  // Intentar ofrecer a cada jugador
+  tryOfferToNext(others, 0, carta);
+}
+
+function tryOfferToNext(players, idx, carta) {
+  if (idx >= players.length) {
+    // Nadie quiso el descarte, siguiente turno
+    setTimeout(() => nextTurn(), 500);
+    return;
+  }
+  let p = players[idx];
+  if (p === 1) {
+    // Es el humano - ofrecerle
+    offerDiscardToHumanFrom(carta, () => {
+      // El humano tomó o pasó, continuar
+      setTimeout(() => nextTurn(), 500);
+    });
+  } else {
+    // Es una CPU - verificar si puede usarla
+    if (canUseDiscard(p, carta)) {
+      state.discard.pop();
+      processCard(p, carta, 'discarto');
+      // La CPU tomó la carta, ella debe descartar después
+      return;
+    } else {
+      // Esta CPU no puede usarla, intentar la siguiente
+      tryOfferToNext(players, idx + 1, carta);
+    }
+  }
+}
+
+// Ofrecer descarte al humano (desde otro jugador)
+function offerDiscardToHumanFrom(carta, onComplete) {
+  let canUse = canUseDiscard(1, carta);
+  if (canUse) {
+    showMessage(`Descarte de CPU: ${carta} - ¿Tomar?`, 'info');
+    document.getElementById('btn-discard').style.display = 'inline-block';
+    document.getElementById('btn-discard').disabled = false;
+    document.getElementById('btn-pass-discard').style.display = 'inline-block';
+    // Guardar callback para cuando el humano decida
+    state._discardCallback = onComplete;
+    state._discardCarta = carta;
+  } else {
+    showMessage(`Descarte de CPU: ${carta} - No puedes usarla`, 'info');
+    setTimeout(onComplete, 500);
+  }
+}
+
+function showForcingModal(targets, carta, source) {
+  let own = targets.find(t => t.playerId === 1);
+  let body = `<p>La carta <strong>${carta}</strong> puede agregarse a un combo.</p>`;
+  let btns = [];
+
+  // Si la carta puede agregarse al combo del jugador en turno (humano),
+  // está OBLIGADO a agregarla - no es opcional
+  if (own) {
+    btns.push({text:'Agregar a tu combo (obligatorio)', class:'btn-primary', action:()=>{
+      state.tables[1][own.idx] = own.combo;
+      showMessage(`${carta} agregada a tu combo (forzado)`,'warning');
+      updateUI(); checkWinAfterMove(1);
+    }});
+    // No hay opción de pasar cuando puedes agregar a tu propio combo
+  } else {
+    // La carta puede agregarse a combos de CPUs - el humano puede forzar a cualquiera
+    for (let t of targets) {
+      if (t.playerId === 1) continue;
+      btns.push({text:`FORZAR a CPU ${t.playerId}`, class:'btn-secondary', action:()=>{
+        state.tables[t.playerId][t.idx] = t.combo;
+        showMessage(`¡Forzaste a CPU ${t.playerId}!`,'success');
+        if (checkWin(state.tables[t.playerId], state.hands[t.playerId])) {
+          state.winner = t.playerId; setTimeout(()=>showVictory(),500); return;
+        }
+        // Después de forzar, el turno pasa al jugador forzado (él debe descartar)
+        setTimeout(()=>cpuPayForced(t.playerId), 1000);
+      }});
+    }
+    btns.push({text:'Pasar (no forzar)', class:'btn-secondary', action:()=>{
+      state.discard.push(carta);
+      updateUI(); setTimeout(()=>nextTurn(), 500);
+    }});
+  }
+
+  showModal('⚡ FORCING', body, btns);
+}
+
+function showCutModal(cut, carta, source) {
+  let body = `
+    <p>Carta: <strong>${carta}</strong></p>
+    <p>Retiradas: ${cut.removed.join(', ')}</p>
+    <p>Nuevos combos:</p>
+    <ul>${cut.newCombos.map(c=>`<li>${c.join(', ')}</li>`).join('')}</ul>
+    <p>Mano después: ${cut.newHand.length} cartas</p>
+  `;
+  showModal('✂️ RECORTE', body, [
+    {text:'Hacer Recorte', class:'btn-primary', action:()=>{
+      state.tables[1] = cut.newCombos;
+      state.hands[1] = cut.newHand;
+      updateUI();
+      checkWinAfterMove(1);
+    }},
+    {text:'No hacer recorte', class:'btn-secondary', action:()=>{
+      let combo = findCombo([...state.hands[1], carta], carta);
+      if (combo) {
+        for (let c of combo) { if(c!==carta){let i=state.hands[1].indexOf(c);if(i!==-1)state.hands[1].splice(i,1);} }
+        state.tables[1].push(combo);
+        updateUI(); checkWinAfterMove(1);
+      } else {
+        state.discard.push(carta);
+        updateUI(); setTimeout(()=>nextTurn(), 500);
+      }
+    }}
+  ]);
+}
+
+function showVictory() {
+  let title, body;
+  if (state.winner === 1) {
+    title = '🎉 ¡GANASTE! 🎉';
+    body = '<div class="victory-star">⭐</div><p style="font-size:1.2em;">¡Felicidades! Bajaste 9 cartas.</p>';
+  } else if (state.winner === 0) {
+    title = '🤝 EMPATE (TABLAS)';
+    body = '<p>Se agotó la baceta. Nadie pudo ganar.</p><p style="font-size:0.9em;color:#aaa;margin-top:10px;">Condición oficial: No se usó el último descarte.</p>';
+  } else {
+    title = `😞 CPU ${state.winner} ganó`;
+    body = `<p>CPU ${state.winner} bajó 9 cartas primero.</p>`;
+  }
+  showModal(title, body, [
+    {text:'Jugar de nuevo', class:'btn-primary', action:()=>{
+      closeModal();
+      document.getElementById('juego').style.display = 'none';
+      document.getElementById('pantalla-inicio').style.display = 'flex';
+    }}
+  ]);
+}
+
+function showRules() {
+  showModal('📖 Reglas Oficiales del Conquián Mexicano', `
+    <p><strong>Baraja:</strong> Española de 40 cartas (1-7, 10-12)</p>
+    <p><strong>Objetivo:</strong> Bajar 9 cartas en combos</p>
+    <p><strong>Inicio:</strong> 8 cartas por jugador + fase de cambio</p>
+    <br>
+    <p><strong>Turno (Regla Oficial):</strong></p>
+    <ul style="text-align:left;margin:5px 0;">
+      <li>1° Se ofrece el descarte a todos los jugadores</li>
+      <li>2° Si nadie lo quiere, se voltea carta del mazo</li>
+      <li>3° Se baja combo (obligatorio si se puede)</li>
+      <li>4° Se paga 1 carta al descarte</li>
+    </ul>
+    <br>
+    <p><strong>Combos:</strong></p>
+    <ul style="text-align:left;margin:5px 0;">
+      <li><strong>Tercia:</strong> 3-4 cartas mismo valor, distinto palo</li>
+      <li><strong>Corrida:</strong> 3+ cartas mismo palo, consecutivas (7-10-11 válido)</li>
+    </ul>
+    <br>
+    <p><strong>Mecánicas especiales:</strong></p>
+    <ul style="text-align:left;margin:5px 0;">
+      <li><strong>Forcing:</strong> Obligar a oponente a tomar carta que encaja en su combo</li>
+      <li><strong>Recorte:</strong> Reorganizar todos tus combos + mano + carta nueva</li>
+      <li><strong>Tablas:</strong> Si se agota la baceta y nadie usa el último descarte</li>
+    </ul>
+    <br>
+    <p><strong>⚠️ Importante:</strong> No puedes ganar descartando. Debes recibir la 9ª carta del centro.</p>
+  `, [{text:'Cerrar', class:'btn-primary'}]);
+}
+</script>
+
+</body>
+</html>
